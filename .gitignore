@@ -1,0 +1,21 @@
+# Залежності
+node_modules/
+
+# Змінні середовища (секрети - НЕ мають потрапляти в репозиторій)
+.env
+
+# Збірка
+dist/
+build/
+
+# Логи
+*.log
+npm-debug.log*
+
+# Системні файли
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

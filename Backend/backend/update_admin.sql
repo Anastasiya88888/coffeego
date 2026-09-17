@@ -1,0 +1,1 @@
+UPDATE admins SET password_hash = '$2b$10$BrYMur9ZvFQX7Hf5/XkbN.1l6jtCEPetFWSfKsGF9ty1kidavR53i' WHERE email = 'admin@coffeego.example.com';
