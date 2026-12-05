@@ -21,5 +21,5 @@ function requireAuth(req, res, next) {
     console.error("JWT verify failed:", err.message);
     return res.status(401).json({ error: "UNAUTHORIZED", message: "Токен недійсний або прострочений." });
     }
-
+  }
 module.exports = { requireAuth };
