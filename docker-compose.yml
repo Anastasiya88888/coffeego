@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: coffeego
+    volumes:
+      - ./Backend/database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d coffeego"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  backend:
+    build: ./Backend/backend
+    environment:
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@db:5432/coffeego
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: 4000
+      CORS_ORIGIN: http://localhost:8080
+    ports: ["4000:4000"]
+    depends_on:
+      db:
+        condition: service_healthy
+  frontend:
+    build: ./Frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+volumes:
+  pgdata:
