@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://coffeego-api-4j8w.onrender.com/api/:path*" }
+  ]
+}
