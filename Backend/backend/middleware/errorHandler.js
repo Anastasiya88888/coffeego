@@ -6,10 +6,12 @@
 function errorHandler(err, req, res, next) {
   const status = err.status || 500;
   const code = err.code || (status === 500 ? "INTERNAL_ERROR" : "REQUEST_ERROR");
+  const logger = require("../config/logger");
 
   if (status === 500) {
     // Логуємо повну помилку на сервері, але не показуємо деталі клієнту
-    console.error("Внутрішня помилка сервера:", err);
+    logger.error('Внутрішня помилка сервера', {
+  message: err.message, stack: err.stack, method: req.method, url: req.originalUrl });
   }
 
   res.status(status).json({

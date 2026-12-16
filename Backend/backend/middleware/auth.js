@@ -4,6 +4,7 @@
  */
 
 const jwt = require("jsonwebtoken");
+const logger = require("../config/logger");
 
 function requireAuth(req, res, next) {
   const header = req.headers["authorization"] || "";
@@ -18,7 +19,7 @@ function requireAuth(req, res, next) {
     req.admin = payload; // { id, email, name }
     return next();
   } catch (err) {
-    console.error("JWT verify failed:", err.message);
+    logger.warn('JWT verification failed', { message: err.message });
     return res.status(401).json({ error: "UNAUTHORIZED", message: "Токен недійсний або прострочений." });
     }
   }

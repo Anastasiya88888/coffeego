@@ -5,6 +5,7 @@
  */
 
 require("dotenv").config();
+const logger = require("./config/logger");
 const express = require("express");
 const cors = require("cors");
 const rateLimit = require("express-rate-limit");
@@ -18,6 +19,10 @@ const app = express();
 
 app.use(cors({ origin: process.env.CORS_ORIGIN || "*" }));
 app.use(express.json());
+app.use((req, res, next) => {
+  logger.info('request', { method: req.method, url: req.originalUrl, ip: req.ip });
+  next();
+});
 
 // Обмеження запитів до публічних ендпоїнтів (не більше 60 запитів/хв з IP),
 const publicLimiter = rateLimit({
@@ -41,7 +46,7 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
-  console.log(`CoffeeGo API запущено на порту ${PORT}`);
+  logger.info("CoffeeGo API started", { port: PORT });
 });
 
 module.exports = app;

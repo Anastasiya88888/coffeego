@@ -3,7 +3,9 @@
  */
 
 require("dotenv").config();
+const logger = require("./logger");
 const { Pool } = require("pg");
+
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
@@ -11,7 +13,7 @@ const pool = new Pool({
 
 pool.on("error", (err) => {
   // Непередбачена помилка на простоюючому з'єднанні - логуємо, але не валимо процес
-  console.error("Неочікувана помилка пулу з'єднань PostgreSQL:", err);
+  logger.error('Помилка пулу PostgreSQL', { message: err.message });
 });
 
 /**
